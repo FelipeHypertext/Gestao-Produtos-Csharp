@@ -1,0 +1,30 @@
+# Build output
+bin/
+obj/
+ 
+# .NET
+*.user
+*.suo
+.vs/
+*.DotSettings.user
+ 
+# Logs
+*.log
+logs/
+ 
+# VS Code
+.vscode/
+ 
+# OS
+.DS_Store
+Thumbs.db
+ 
+# Environment / secrets
+appsettings.Development.json
+*.env
+.env
+ 
+# NuGet
+*.nupkg
+project.lock.json
+ 

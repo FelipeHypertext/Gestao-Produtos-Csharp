@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão de Produtos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Cabeçalho ─────────────────────────── -->
+  <header class="cabecalho">
+    <div class="cabecalho-interno">
+      <div class="cabecalho-marca">
+        <span class="cabecalho-icone">&#9636;</span>
+        <h1 class="cabecalho-titulo">StockDesk</h1>
+      </div>
+      <p class="cabecalho-subtitulo">Gestão de Produtos &amp; Categorias</p>
+    </div>
+  </header>
+
+  <!-- ── Conteúdo Principal ─────────────────── -->
+  <main class="conteudo-principal">
+
+    <!-- Toast de notificação -->
+    <div id="toast" class="toast toast-oculto"></div>
+
+    <!-- ── Grid dos Formulários ───────────────── -->
+    <section class="grade-formularios">
+
+      <!-- Cadastrar Categoria -->
+      <div class="cartao">
+        <div class="cartao-cabecalho">
+          <span class="cartao-numeracao">01</span>
+          <h2 class="cartao-titulo">Nova Categoria</h2>
+        </div>
+        <div class="cartao-corpo">
+          <div class="grupo-campo">
+            <label class="rotulo-campo" for="cat-name">Nome da categoria</label>
+            <input class="campo-entrada" type="text" id="cat-name" placeholder="Ex: Eletrônicos" />
+          </div>
+          <button class="btn btn-primario" id="btn-add-category">Cadastrar Categoria</button>
+        </div>
+      </div>
+
+      <!-- Cadastrar Produto -->
+      <div class="cartao">
+        <div class="cartao-cabecalho">
+          <span class="cartao-numeracao">02</span>
+          <h2 class="cartao-titulo">Novo Produto</h2>
+        </div>
+        <div class="cartao-corpo">
+          <div class="grupo-campo">
+            <label class="rotulo-campo" for="prod-name">Nome do produto</label>
+            <input class="campo-entrada" type="text" id="prod-name" placeholder="Ex: Notebook Pro" />
+          </div>
+          <div class="grupo-campo">
+            <label class="rotulo-campo" for="prod-price">Preço (R$)</label>
+            <input class="campo-entrada" type="number" id="prod-price" placeholder="0.00" min="0" step="0.01" />
+          </div>
+          <div class="grupo-campo">
+            <label class="rotulo-campo" for="prod-category">Categoria</label>
+            <select class="campo-entrada campo-select" id="prod-category">
+              <option value="">Selecione uma categoria...</option>
+            </select>
+          </div>
+          <button class="btn btn-primario" id="btn-add-product">Cadastrar Produto</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── Busca por ID ───────────────────────── -->
+    <section class="cartao">
+      <div class="cartao-cabecalho">
+        <span class="cartao-numeracao">03</span>
+        <h2 class="cartao-titulo">Buscar Produto por ID</h2>
+      </div>
+      <div class="linha-busca">
+        <input class="campo-entrada" type="number" id="search-id" placeholder="Digite o ID do produto..." min="1" />
+        <button class="btn btn-secundario" id="btn-search">Buscar</button>
+      </div>
+      <div id="search-result" class="resultado-busca resultado-busca-oculto"></div>
+    </section>
+
+    <!-- ── Lista de Categorias ────────────────── -->
+    <section class="cartao">
+      <div class="cartao-cabecalho cartao-cabecalho-espacado">
+        <div class="cartao-cabecalho-esquerda">
+          <span class="cartao-numeracao">04</span>
+          <h2 class="cartao-titulo">Categorias Cadastradas</h2>
+        </div>
+        <button class="btn btn-fantasma" id="btn-refresh-cats">&#8635; Atualizar</button>
+      </div>
+      <div class="cartao-corpo">
+        <div id="categories-list" class="lista-categorias">
+          <p class="estado-vazio">Nenhuma categoria cadastrada.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Tabela de Produtos ─────────────────── -->
+    <section class="cartao">
+      <div class="cartao-cabecalho cartao-cabecalho-espacado">
+        <div class="cartao-cabecalho-esquerda">
+          <span class="cartao-numeracao">05</span>
+          <h2 class="cartao-titulo">Todos os Produtos</h2>
+        </div>
+        <button class="btn btn-fantasma" id="btn-refresh-prods">&#8635; Atualizar</button>
+      </div>
+      <div class="invólucro-tabela">
+        <table class="tabela-produtos">
+          <thead>
+            <tr>
+              <th class="coluna-id">ID</th>
+              <th>Produto</th>
+              <th class="coluna-preco">Preço</th>
+              <th class="coluna-categoria">Categoria</th>
+            </tr>
+          </thead>
+          <tbody id="product-tbody">
+            <tr>
+              <td colspan="4" class="celula-vazia">Nenhum produto cadastrado.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Rodapé ─────────────────────────────── -->
+  <footer class="rodape">
+    <p class="rodape-texto">StockDesk &mdash; API em ASP.NET Core 8 &bull; Frontend Vanilla JS</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
